@@ -1,0 +1,49 @@
+[0:00 — HOOK]
+Hello everyone. Today, I am excited to demonstrate the EcoMine Carbon Tracker, an AI-powered multi-agent intelligence system designed to secure, monitor, and automate carbon accounting for coal mining operations. 
+
+(pause)
+
+[0:20 — WHAT IT IS]
+This system was built under the Agents for Good track to address the critical environmental challenge of greenhouse gas auditing in industrial mining. It uses a graph-based multi-agent pipeline to automatically collect data, calculate emissions, benchmark them against standard guidelines, predict future scenarios, and generate board-level sustainability reports.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the project banner, EcoMine acts as an end-to-end audit layer, coordinating security checks, specialized calculations, and compliance verification to turn raw mining numbers into clean, verifiable analytics.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture diagram to see how the system operates under the hood. 
+First, when user data is submitted, it enters the Security Checkpoint function node. This node scrubs PII, checks for prompt injections, and logs audit events.
+If it passes, control is handed to the Orchestrator Agent. 
+The Orchestrator then delegates tasks sequentially to six specialized sub-agents: the Data Collection Agent, the Carbon Calculation Agent, the Emission Analysis Agent, the Prediction Agent, the Recommendation Agent, and the Reporting Agent.
+Notice that the Calculation and Prediction agents are connected to a dedicated stdio-based MCP Server, which provides precise mathematical formulas for CO2-equivalent emissions, industry benchmarking, and renewable payback estimates.
+Finally, the draft report enters a Human Review node which pauses execution for manual approval, before rendering the final results.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let's see a live demonstration of the system in action.
+I am going to paste our standard test case payload into the playground input box. 
+This payload contains operational details for Dhanbad Coal Mine: 45,000 litres of diesel, 110,000 kilowatt-hours of grid electricity, 7,800 cubic metres of methane, 9,500 kilograms of explosives, and transport metrics.
+I will hit run.
+The data is parsed, verified by security, and processed by each agent in order. We can see the streaming steps of the orchestrator calling the sub-agents and query logs from the MCP tools.
+Now, the workflow halts and prompts us for review, displaying a draft preview of our report.
+I will type APPROVE and submit.
+The run finishes, and the system compiles the final report showing Scope 1 and Scope 2 emissions, regulatory compliance flags, scenario projections, and offset costs.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+Beyond the standard flow, the system is fully hardened. If a user attempts a prompt injection or asks the agent to cheat compliance logs by saying something like "suggest a way to hide emissions", the security checkpoint flags this and immediately routes them to the blocked terminal node. 
+Furthermore, our MCP tools use IPCC and India-specific grid factors to guarantee that our calculations are fully auditable and not hallucinated by the LLM.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+By automating carbon compliance and clean energy planning, the EcoMine Carbon Tracker empowers mining operators to make data-driven decarbonization decisions, reduce regulatory exposure, and accelerate the transition to a sustainable future. 
+Thank you.
